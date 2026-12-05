@@ -15,8 +15,16 @@
             applyTheme();
             if (media && media.addEventListener) media.addEventListener("change", applyTheme);
             else if (media && media.addListener) media.addListener(applyTheme);
-            window.addEventListener("beforeprint", function () { root.setAttribute("data-bs-theme", "light"); });
-            window.addEventListener("afterprint", applyTheme);
+            window.addEventListener("beforeprint", function () {
+                // Switch without CSS transitions, so no element is printed mid-way between dark and light.
+                root.classList.add("theme-printing");
+                root.setAttribute("data-bs-theme", "light");
+                void window.getComputedStyle(root).color;
+            });
+            window.addEventListener("afterprint", function () {
+                applyTheme();
+                root.classList.remove("theme-printing");
+            });
         })();
     </script>
     <meta http-equiv="content-type" content="text/html; charset=utf-8" />
