@@ -3677,8 +3677,8 @@ function drawTree() {
             st.selectedPath
                 ? "var(--selected-border)"
                 : st.compatible
-                    ? "#c6d3e0"
-                    : "#434c59",
+                    ? "var(--edge-compatible, #c6d3e0)"
+                    : "var(--edge-incompatible, #434c59)",
         );
         p.setAttribute(
             "opacity",
@@ -3717,18 +3717,18 @@ function drawTree() {
         if (st.current) {
             baseFill = "var(--current)";
             baseStroke = "var(--current-border)";
-            hoverFill = "#6fcb7d";
-            hoverStroke = "#6fcb7d";
+            hoverFill = "var(--current-hover, #6fcb7d)";
+            hoverStroke = "var(--current-hover, #6fcb7d)";
         } else if (st.selected) {
             baseFill = "var(--selected)";
             baseStroke = "var(--selected-border)";
-            hoverFill = "#68c679";
-            hoverStroke = "#68c679";
+            hoverFill = "var(--selected-hover, #68c679)";
+            hoverStroke = "var(--selected-hover, #68c679)";
         } else if (st.nextOption) {
             baseFill = "var(--clickable)";
             baseStroke = "var(--clickable-border)";
-            hoverFill = "#ff9440";
-            hoverStroke = "#ff9440";
+            hoverFill = "var(--clickable-hover, #ff9440)";
+            hoverStroke = "var(--clickable-hover, #ff9440)";
         } else if (st.compatible) {
             baseFill = "var(--active)";
             baseStroke = "var(--active-border)";
@@ -4688,6 +4688,7 @@ function createParametricVisualExamples(guide) {
         card.style.borderRadius = "16px";
         card.style.border = "1px solid rgba(49, 74, 103, 0.12)";
         card.style.background = "#fbfcfe";
+        card.classList.add("dt-figure"); // stays a light "figure" in the dark theme
 
         const cardTitle = document.createElement("h3");
         cardTitle.textContent = spec.title;
@@ -5010,6 +5011,7 @@ function createConfidenceIntervalExamplesCard(options = {}) {
         exampleCard.style.border = "1px solid #d8e0ea";
         exampleCard.style.borderRadius = "12px";
         exampleCard.style.background = "#fbfcfe";
+        exampleCard.classList.add("dt-figure"); // stays a light "figure" in the dark theme
 
         const badge = createConfidenceIntervalBadge(example.badge, example.tone);
         badge.style.marginBottom = "8px";
@@ -7504,13 +7506,13 @@ function createValueTypeCell(title, definition, examples, note, tone) {
     cell.style.padding = "10px 12px";
     cell.style.border = "1px solid var(--bs-border-color, #d5dde7)";
     cell.style.borderRadius = "14px";
-    cell.style.background = tone === "muted" ? "#f7f9fc" : "#ffffff";
+    cell.style.background = tone === "muted" ? "var(--panel-2, #f7f9fc)" : "var(--panel, #ffffff)";
     cell.style.boxShadow = "0 1px 2px rgba(15, 23, 42, 0.04)";
 
     const heading = document.createElement("div");
     heading.style.fontSize = "0.9rem";
     heading.style.fontWeight = "700";
-    heading.style.color = "var(--bs-heading-color, #16324f)";
+    heading.style.color = "var(--dt-infographic-heading, #16324f)";
     heading.style.marginBottom = "8px";
     heading.textContent = title;
     cell.appendChild(heading);
@@ -7565,9 +7567,9 @@ function createValueTypeInfographic() {
     corner.style.padding = "12px 14px";
     corner.style.border = "1px solid var(--bs-border-color, #d5dde7)";
     corner.style.borderRadius = "14px";
-    corner.style.background = "#eef3f8";
+    corner.style.background = "var(--dt-infographic-header-bg, #eef3f8)";
     corner.style.fontWeight = "700";
-    corner.style.color = "var(--bs-heading-color, #16324f)";
+    corner.style.color = "var(--dt-infographic-heading, #16324f)";
     corner.textContent = "Value type / Scale level";
     matrix.appendChild(corner);
 
@@ -7576,9 +7578,9 @@ function createValueTypeInfographic() {
         header.style.padding = "12px 14px";
         header.style.border = "1px solid var(--bs-border-color, #d5dde7)";
         header.style.borderRadius = "14px";
-        header.style.background = "#eef3f8";
+        header.style.background = "var(--dt-infographic-header-bg, #eef3f8)";
         header.style.fontWeight = "700";
-        header.style.color = "var(--bs-heading-color, #16324f)";
+        header.style.color = "var(--dt-infographic-heading, #16324f)";
         header.textContent = label;
         matrix.appendChild(header);
     });
@@ -7587,9 +7589,9 @@ function createValueTypeInfographic() {
     discreteHeader.style.padding = "12px 14px";
     discreteHeader.style.border = "1px solid var(--bs-border-color, #d5dde7)";
     discreteHeader.style.borderRadius = "14px";
-    discreteHeader.style.background = "#f5f8fb";
+    discreteHeader.style.background = "var(--dt-infographic-subheader-bg, #f5f8fb)";
     discreteHeader.style.fontWeight = "700";
-    discreteHeader.style.color = "var(--bs-heading-color, #16324f)";
+    discreteHeader.style.color = "var(--dt-infographic-heading, #16324f)";
     discreteHeader.textContent = "Discrete";
     matrix.appendChild(discreteHeader);
 
@@ -7626,9 +7628,9 @@ function createValueTypeInfographic() {
     continuousHeader.style.padding = "12px 14px";
     continuousHeader.style.border = "1px solid var(--bs-border-color, #d5dde7)";
     continuousHeader.style.borderRadius = "14px";
-    continuousHeader.style.background = "#f5f8fb";
+    continuousHeader.style.background = "var(--dt-infographic-subheader-bg, #f5f8fb)";
     continuousHeader.style.fontWeight = "700";
-    continuousHeader.style.color = "var(--bs-heading-color, #16324f)";
+    continuousHeader.style.color = "var(--dt-infographic-heading, #16324f)";
     continuousHeader.textContent = "Continuous";
     matrix.appendChild(continuousHeader);
 
